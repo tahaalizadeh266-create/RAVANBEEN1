@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>روان بین | سامانه خودشناسی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        :root {
+            --bg: #0A0E1A;
+            --surface: #131A2E;
+            --surface2: #1A2338;
+            --surface3: #243049;
+            --primary: #8B7FF0;
+            --primary-hover: #A094FF;
+            --gold: #F5C842;
+            --gold-light: #FFD970;
+            --text: #F0F3FF;
+            --text-strong: #FFFFFF;
+            --muted: #98A2C0;
+            --border: #2D3A5C;
+            --success: #3DD68C;
+            --warning: #F5A623;
+            --danger: #FF5C75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F0A28 0%, #0A1840 50%, #14100A 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            font-size: 14px; /* کوچک‌تر کردن فونت پایه */
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 12px; /* کاهش پدینگ */
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px; /* کاهش پدینگ */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 { color: var(--gold); margin-bottom: 5px; }
+        h2 { font-size: 1.2rem; }
+        h3 { font-size: 1rem; }
+        p { color: var(--muted); line-height: 1.6; margin-bottom: 10px; font-size: 0.85rem; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; }
+        .form-control {
+            width: 100%; padding: 10px; background-color: var(--surface2);
+            border: 1px solid var(--border); border-radius: 8px;
+            color: var(--text); font-size: 0.9rem; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary); }
+
+        .btn {
+            display: inline-block; width: 100%; padding: 10px;
+            border: none; border-radius: 8px; font-size: 0.9rem;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+            text-align: center; margin-bottom: 8px;
+        }
+        .btn-gold { background-color: var(--gold); color: #000; }
+        .btn-gold:active { background-color: var(--gold-light); }
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-primary:active { background-color: var(--primary-hover); }
+        .btn-ghost { background-color: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-ghost:active { background-color: var(--surface2); }
+        .btn-danger { background-color: transparent; border: 1px solid var(--danger); color: var(--danger); }
+        .btn-danger:active { background-color: rgba(255, 92, 117, 0.1); }
+
+        .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 15px; }
+        @media (min-width: 600px) { .grid-cards { grid-template-columns: 1fr 1fr; } }
+
+        .test-card {
+            background-color: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .test-card:active { transform: scale(0.98); }
+        .test-card .number { font-size: 2rem; font-weight: bold; color: var(--gold); opacity: 0.2; position: absolute; left: 10px; top: 5px; }
+        .test-card h3 { margin-bottom: 3px; font-size: 1rem; }
+        .test-card .english { font-size: 0.7rem; color: var(--primary); margin-bottom: 8px; }
+        .test-card p { font-size: 0.8rem; margin-bottom: 0; }
+
+        .progress-container { width: 100%; height: 8px; background-color: var(--surface3); border-radius: 4px; margin: 10px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background-color: var(--gold); width: 0%; transition: width 0.3s ease; }
+
+        .option-label {
+            display: flex; align-items: center; padding: 10px;
+            background-color: var(--surface2); border: 1px solid var(--border);
+            border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .option-label:active { background-color: var(--surface3); }
+        .option-label input[type="radio"] { margin-left: 10px; accent-color: var(--gold); width: 18px; height: 18px; }
+        .option-label span { flex: 1; font-size: 0.9rem; }
+
+        .result-bar-container { display: flex; align-items: center; margin-bottom: 10px; }
+        .result-bar-label { width: 90px; font-size: 0.8rem; text-align: left; }
+        .result-bar-bg { flex: 1; height: 16px; background-color: var(--surface3); border-radius: 8px; overflow: hidden; margin: 0 8px; direction: ltr; }
+        .result-bar-fill { height: 100%; background-color: var(--gold); border-radius: 8px; width: 0%; transition: width 1s ease; }
+        .result-bar-value { width: 40px; font-size: 0.8rem; font-weight: bold; color: var(--gold); direction: ltr; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .header h2 { margin: 0; font-size: 1.1rem; }
+        .header .subtitle { font-size: 0.75rem; color: var(--muted); }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center;
+            z-index: 1000; padding: 15px;
+        }
+        .modal-content {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px; width: 100%; max-width: 400px;
+            max-height: 85vh; overflow-y: auto; animation: fadeIn 0.3s ease;
+        }
+        .hidden { display: none !important; }
+
+        /* دکمه‌های منوی اصلی */
+        .main-menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .main-menu-grid .btn { margin-bottom: 0; padding: 8px; font-size: 0.8rem; }
+
+        /* تم روشن */
+        body.light-theme {
+            --bg: #EEF2FB;
+            --surface: #FFFFFF;
+            --surface2: #F5F7FE;
+            --surface3: #E5EAF7;
+            --primary: #6C5CE7;
+            --primary-hover: #8179FF;
+            --gold: #C79A0F;
+            --gold-light: #E0B428;
+            --text: #1A1F36;
+            --text-strong: #0D1024;
+            --muted: #5F6B8A;
+            --border: #CCD5E8;
+            --success: #1A9B5B;
+            --warning: #B87800;
+            --danger: #D93650;
+            background: linear-gradient(135deg, #E0DDFA 0%, #D4E4FA 50%, #FAF0D4 100%);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+    <!-- محتوای صفحات به صورت داینامیک توسط JS اضافه می‌شود -->
+</div>
+
+<script>
+    // ==========================================
+    // داده‌های چندزبانه
+    // ==========================================
+    const TRANSLATIONS = {
+        fa: {
+            loginTitle: "روان بین",
+            loginSubtitle: "سامانه حرفه‌ای خودشناسی و غربالگری روان‌شناختی",
+            firstName: "نام",
+            lastName: "نام خانوادگی",
+            phone: "شماره تلفن همراه",
+            loginBtn: "ورود به سامانه ←",
+            loginNote: "اطلاعات شما به‌صورت محلی روی همین دستگاه ذخیره می‌شود.",
+            welcome: "سلام",
+            welcomeSub: "به سامانه حرفه‌ای خودشناسی خوش آمدید.",
+            test1Title: "خودشناسی و شخصیت",
+            test1Desc: "بررسی پنج بُعد اصلی شخصیت و ارائه پروفایل فردی.",
+            test2Title: "غربالگری اضطراب",
+            test2Desc: "بررسی شدت نشانه‌های مرتبط با نگرانی، تنش و اضطراب.",
+            menuConsult: "مشاوره با پزشک",
+            menuAbout: "درباره ما",
+            menuContact: "ارتباط با ما",
+            menuHistory: "تاریخچه آزمون‌ها",
+            menuSettings: "تنظیمات و حساب",
+            warningText: "این برنامه ابزار خودارزیابی و غربالگری است و جایگزین تشخیص یا مشاوره تخصصی روان‌شناس/پزشک نیست.",
+            testName1: "آزمون خودشناسی و شخصیت",
+            testName2: "آزمون غربالگری اضطراب",
+            question: "سؤال",
+            of: "از",
+            prevBtn: "→ سؤال قبل",
+            nextBtn: "سؤال بعد ←",
+            submitBtn: "ثبت و مشاهده نتیجه ✓",
+            exitTest: "بازگشت به خانه",
+            backHome: "بازگشت به خانه",
+            viewHistory: "مشاهده تاریخچه",
+            resultTitle: "گزارش ارزیابی شما",
+            resultSub: "نتیجه زیر بر اساس پاسخ‌های ثبت‌شده محاسبه شده است.",
+            personalityProfile: "پروفایل پنج‌گانه شخصیت",
+            personalAnalysis: "تحلیل شخصی شما",
+            overallIndex: "شاخص کلی",
+            currentLevel: "سطح فعلی",
+            rawScore: "امتیاز خام",
+            anxietyLevels: { 0: "پایین", 1: "خفیف", 2: "متوسط", 3: "بالا", 4: "بسیار بالا" },
+            settingsTitle: "تنظیمات و حساب کاربری",
+            accountInfo: "اطلاعات حساب کاربری",
+            themeLabel: "ظاهر برنامه",
+            themeDark: "تم تاریک حرفه‌ای",
+            themeLight: "تم روشن",
+            langLabel: "زبان برنامه",
+            langFa: "فارسی",
+            langEn: "English",
+            saveSettings: "ذخیره تنظیمات",
+            confirmBtn: "تایید",
+            cancelBtn: "انصراف",
+            logoutBtn: "خروج از حساب کاربری",
+            historyTitle: "تاریخچه ارزیابی‌ها",
+            noHistory: "هیچ نتیجه‌ای ثبت نشده است.",
+            deleteHistory: "پاک کردن تاریخچه",
+            close: "بستن",
+            consultationTitle: "مشاوره با پزشک",
+            consultationText: "مرکز مشاوره تخصصی «روان بین» با همکاری تیمی از پزشکان و روان‌شناسان مجرب، آماده ارائه خدمات مشاوره در زمینه‌های گوناگون است:<br><br>• مشاوره فردی و خودشناسی عمیق<br>• مدیریت اضطراب، استرس و افسردگی<br>• بهبود روابط بین‌فردی، خانوادگی و زناشویی<br>• افزایش اعتماد به نفس و خودباوری<br>• مشاوره تحصیلی، شغلی و انتخاب مسیر<br><br>شماره تماس: <strong style='color: var(--gold); font-size: 1.2rem;'>09914511450</strong>",
+            aboutTitle: "درباره روان بین",
+            aboutText: "«روان بین» یک سامانه حرفه‌ای، کاملاً رایگان و بومی برای خودشناسی و غربالگری روان‌شناختی است.<br><br><strong>چه کمکی می‌کند؟</strong><br>• آشنایی با پنج بُعد اصلی شخصیت<br>• سنجش اولیه نشانه‌های اضطراب<br>• ارائه بازخورد علمی و توصیفی<br>• ارائه گزارش تفصیلی برای رشد فردی<br><br><strong>حریم خصوصی:</strong> تمام اطلاعات شما به‌صورت محلی روی دستگاه ذخیره می‌شود.<br><br><span style='color: var(--warning);'>هشدار: این برنامه جایگزین تشخیص یا مشاوره تخصصی روان‌شناس و پزشک نمی‌باشد.</span>",
+            contactTitle: "ارتباط با ما",
+            contactText: "ما همیشه خوشحال می‌شویم نظرات، پیشنهادات و انتقادات شما را بشنویم.<br><br>برای ارتباط مستقیم با تیم پشتیبانی و مدیریت «روان بین»، می‌توانید از طریق آدرس ایمیل زیر با ما در تماس باشید:<br><br><strong style='color: var(--gold); font-size: 1.1rem;'>tahaalizadeh266@gmail.com</strong><br><br>لطفاً در صورت ارسال ایمیل، موضوع (Subject) را به صورت واضح ذکر کنید تا سریع‌تر پاسخ داده شود. ما متعهد به پاسخگویی در کوتاه‌ترین زمان ممکن هستیم.",
+            alertLoginFname: "لطفاً نام معتبر وارد کنید.",
+            alertLoginLname: "لطفاً نام خانوادگی معتبر وارد کنید.",
+            alertLoginPhone: "لطفاً شماره تلفن معتبر وارد کنید.",
+            alertSelectOption: "لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید.",
+            alertFirstQuestion: "شما در اولین سؤال هستید.",
+            alertExitTest: "اگر از آزمون خارج شوید، پاسخ‌های فعلی ذخیره نخواهند شد. مطمئن هستید؟",
+            alertConfirmTheme: "آیا از تغییر ظاهر برنامه اطمینان دارید؟",
+            alertConfirmLang: "آیا از تغییر زبان برنامه اطمینان دارید؟",
+            alertConfirmLogout: "آیا می‌خواهید از حساب فعلی خارج شوید؟",
+            alertDeleteHistory: "آیا مطمئن هستید که می‌خواهید تمام نتایج ذخیره‌شده حذف شوند؟",
+            alertNoResults: "هیچ نتیجه‌ای برای نمایش وجود ندارد.",
+            alertHistoryDeleted: "تاریخچه آزمون‌ها با موفقیت حذف شد."
+        },
+        en: {
+            loginTitle: "Ravan Been",
+            loginSubtitle: "Professional Self-Knowledge and Psychological Screening System",
+            firstName: "First Name",
+            lastName: "Last Name",
+            phone: "Phone Number",
+            loginBtn: "Login →",
+            loginNote: "Your information is stored locally on this device.",
+            welcome: "Hello",
+            welcomeSub: "Welcome to the professional self-knowledge system.",
+            test1Title: "Personality & Self-Knowledge",
+            test1Desc: "Assessing the five main dimensions of personality and providing a personal profile.",
+            test2Title: "Anxiety Screening",
+            test2Desc: "Assessing the severity of symptoms related to worry, tension, and anxiety.",
+            menuConsult: "Doctor Consultation",
+            menuAbout: "About Us",
+            menuContact: "Contact Us",
+            menuHistory: "Test History",
+            menuSettings: "Settings & Account",
+            warningText: "This app is a self-assessment and screening tool and is not a substitute for professional diagnosis or counseling.",
+            testName1: "Personality & Self-Knowledge Test",
+            testName2: "Anxiety Screening Test",
+            question: "Question",
+            of: "of",
+            prevBtn: "← Previous",
+            nextBtn: "Next →",
+            submitBtn: "Submit & View Result ✓",
+            exitTest: "Back to Home",
+            backHome: "Back to Home",
+            viewHistory: "View History",
+            resultTitle: "Your Assessment Report",
+            resultSub: "The result below is calculated based on your recorded answers.",
+            personalityProfile: "Big Five Personality Profile",
+            personalAnalysis: "Your Personal Analysis",
+            overallIndex: "Overall Index",
+            currentLevel: "Current Level",
+            rawScore: "Raw Score",
+            anxietyLevels: { 0: "Low", 1: "Mild", 2: "Moderate", 3: "High", 4: "Very High" },
+            settingsTitle: "Settings & Account",
+            accountInfo: "Account Information",
+            themeLabel: "App Appearance",
+            themeDark: "Dark Theme",
+            themeLight: "Light Theme",
+            langLabel: "App Language",
+            langFa: "فارسی",
+            langEn: "English",
+            saveSettings: "Save Settings",
+            confirmBtn: "Confirm",
+            cancelBtn: "Cancel",
+            logoutBtn: "Logout",
+            historyTitle: "Assessment History",
+            noHistory: "No results recorded yet.",
+            deleteHistory: "Clear History",
+            close: "Close",
+            consultationTitle: "Doctor Consultation",
+            consultationText: "The 'Ravan Been' specialized consultation center, with a team of experienced doctors and psychologists, is ready to provide consultation services in various fields:<br><br>• Individual counseling and deep self-knowledge<br>• Managing anxiety, stress, and depression<br>• Improving interpersonal, family, and marital relationships<br>• Increasing self-confidence and self-esteem<br>• Educational, career, and path selection counseling<br><br>Contact Number: <strong style='color: var(--gold); font-size: 1.2rem;'>09914511450</strong>",
+            aboutTitle: "About Ravan Been",
+            aboutText: "'Ravan Been' is a professional, completely free, and native system for self-knowledge and psychological screening.<br><br><strong>How does it help?</strong><br>• Getting to know the five main dimensions of personality<br>• Initial assessment of anxiety symptoms<br>• Providing scientific and descriptive feedback<br>• Providing a detailed report for personal growth<br><br><strong>Privacy:</strong> All your information is stored locally on the device.<br><br><span style='color: var(--warning);'>Warning: This app is not a substitute for professional diagnosis or counseling.</span>",
+            contactTitle: "Contact Us",
+            contactText: "We are always happy to hear your comments, suggestions, and criticisms.<br><br>To contact the 'Ravan Been' support and management team directly, you can reach us via the following email address:<br><br><strong style='color: var(--gold); font-size: 1.1rem;'>tahaalizadeh266@gmail.com</strong><br><br>Please state the subject clearly if you send an email so we can respond faster. We are committed to responding in the shortest possible time.",
+            alertLoginFname: "Please enter a valid first name.",
+            alertLoginLname: "Please enter a valid last name.",
+            alertLoginPhone: "Please enter a valid phone number.",
+            alertSelectOption: "Please select one of the options first.",
+            alertFirstQuestion: "You are on the first question.",
+            alertExitTest: "If you exit the test, current answers will not be saved. Are you sure?",
+            alertConfirmTheme: "Are you sure you want to change the app appearance?",
+            alertConfirmLang: "Are you sure you want to change the app language?",
+            alertConfirmLogout: "Are you sure you want to log out?",
+            alertDeleteHistory: "Are you sure you want to delete all saved results?",
+            alertNoResults: "There are no results to display.",
+            alertHistoryDeleted: "Test history has been successfully deleted."
+        }
+    };
+
+    // ==========================================
+    // سوالات آزمون‌ها
+    // ==========================================
+    const BIG_FIVE_QUESTIONS_FA = [
+        {id: 1, trait: "برون‌گرایی", reverse: false, text: "از بودن در جمع‌های شلوغ و اجتماعی لذت می‌برم."},
+        {id: 2, trait: "برون‌گرایی", reverse: false, text: "معمولاً شروع‌کننده گفت‌وگو با افراد جدید هستم."},
+        {id: 3, trait: "برون‌گرایی", reverse: false, text: "در جمع‌ها انرژی زیادی دارم."},
+        {id: 4, trait: "برون‌گرایی", reverse: false, text: "دوست دارم فعالیت‌های اجتماعی مختلفی داشته باشم."},
+        {id: 5, trait: "برون‌گرایی", reverse: false, text: "صحبت کردن در برابر دیگران معمولاً برایم راحت است."},
+        {id: 6, trait: "برون‌گرایی", reverse: false, text: "از آشنایی با افراد جدید استقبال می‌کنم."},
+        {id: 7, trait: "برون‌گرایی", reverse: false, text: "در محیط‌های اجتماعی به‌راحتی خودم را نشان می‌دهم."},
+        {id: 8, trait: "برون‌گرایی", reverse: false, text: "معمولاً در جمع‌ها فعال و پرحرف هستم."},
+        {id: 9, trait: "برون‌گرایی", reverse: true, text: "ترجیح می‌دهم بیشتر اوقات تنها باشم."},
+        {id: 10, trait: "برون‌گرایی", reverse: true, text: "در جمع‌های اجتماعی معمولاً ساکت می‌مانم."},
+        {id: 11, trait: "توافق‌پذیری", reverse: false, text: "معمولاً احساسات و نیازهای دیگران را در نظر می‌گیرم."},
+        {id: 12, trait: "توافق‌پذیری", reverse: false, text: "کمک کردن به دیگران برایم ارزشمند است."},
+        {id: 13, trait: "توافق‌پذیری", reverse: false, text: "در برخورد با دیگران با احترام رفتار می‌کنم."},
+        {id: 14, trait: "توافق‌پذیری", reverse: false, text: "به احساسات اطرافیان حساس هستم."},
+        {id: 15, trait: "توافق‌پذیری", reverse: false, text: "در اختلاف‌ها تلاش می‌کنم منصفانه رفتار کنم."},
+        {id: 16, trait: "توافق‌پذیری", reverse: false, text: "معمولاً شنونده خوبی برای دیگران هستم."},
+        {id: 17, trait: "توافق‌پذیری", reverse: false, text: "همکاری با دیگران را به رقابت بی‌دلیل ترجیح می‌دهم."},
+        {id: 18, trait: "توافق‌پذیری", reverse: false, text: "در روابط، قابل اعتماد و همراه هستم."},
+        {id: 19, trait: "توافق‌پذیری", reverse: true, text: "گاهی نسبت به مشکلات دیگران بی‌تفاوت می‌شوم."},
+        {id: 20, trait: "توافق‌پذیری", reverse: true, text: "در بحث‌ها معمولاً بیشتر به برنده شدن فکر می‌کنم تا درک طرف مقابل."},
+        {id: 21, trait: "وظیفه‌شناسی", reverse: false, text: "برای کارها و اهدافم برنامه‌ریزی می‌کنم."},
+        {id: 22, trait: "وظیفه‌شناسی", reverse: false, text: "معمولاً کارهایی را که شروع می‌کنم به پایان می‌رسانم."},
+        {id: 23, trait: "وظیفه‌شناسی", reverse: false, text: "به زمان‌بندی کارها اهمیت می‌دهم."},
+        {id: 24, trait: "وظیفه‌شناسی", reverse: false, text: "قبل از تصمیم‌های مهم، جوانب مختلف را بررسی می‌کنم."},
+        {id: 25, trait: "وظیفه‌شناسی", reverse: false, text: "مسئولیت‌های خود را جدی می‌گیرم."},
+        {id: 26, trait: "وظیفه‌شناسی", reverse: false, text: "معمولاً وسایل و کارهای خود را منظم نگه می‌دارم."},
+        {id: 27, trait: "وظیفه‌شناسی", reverse: false, text: "برای رسیدن به اهدافم پشتکار دارم."},
+        {id: 28, trait: "وظیفه‌شناسی", reverse: false, text: "در انجام وظایف مهم، تمرکز خود را حفظ می‌کنم."},
+        {id: 29, trait: "وظیفه‌شناسی", reverse: true, text: "اغلب کارهای مهم را به آخرین لحظه موکول می‌کنم."},
+        {id: 30, trait: "وظیفه‌شناسی", reverse: true, text: "در حفظ نظم شخصی معمولاً مشکل دارم."},
+        {id: 31, trait: "ثبات هیجانی", reverse: true, text: "در موقعیت‌های دشوار خیلی زود مضطرب می‌شوم."},
+        {id: 32, trait: "ثبات هیجانی", reverse: true, text: "گاهی نگرانی‌هایم بیش از حد ذهنم را درگیر می‌کنند."},
+        {id: 33, trait: "ثبات هیجانی", reverse: true, text: "نسبت به اتفاق‌های ناخوشایند واکنش احساسی شدیدی نشان می‌دهم."},
+        {id: 34, trait: "ثبات هیجانی", reverse: true, text: "وقتی مشکلی پیش می‌آید، به‌سختی آرام می‌شوم."},
+        {id: 35, trait: "ثبات هیجانی", reverse: true, text: "اغلب درباره اتفاقات آینده نگرانی دارم."},
+        {id: 36, trait: "ثبات هیجانی", reverse: true, text: "احساسات من گاهی به سرعت تغییر می‌کنند."},
+        {id: 37, trait: "ثبات هیجانی", reverse: true, text: "انتقاد دیگران ممکن است برای مدت زیادی ذهنم را مشغول کند."},
+        {id: 38, trait: "ثبات هیجانی", reverse: true, text: "در شرایط فشار روانی زود احساس خستگی می‌کنم."},
+        {id: 39, trait: "ثبات هیجانی", reverse: false, text: "حتی هنگام فشار و مشکل، معمولاً آرامش خود را حفظ می‌کنم."},
+        {id: 40, trait: "ثبات هیجانی", reverse: false, text: "بعد از یک اتفاق ناخوشایند معمولاً می‌توانم دوباره تعادل خود را پیدا کنم."},
+        {id: 41, trait: "گشودگی به تجربه", reverse: false, text: "از یادگیری موضوعات جدید لذت می‌برم."},
+        {id: 42, trait: "گشودگی به تجربه", reverse: false, text: "به ایده‌های متفاوت و جدید علاقه‌مند هستم."},
+        {id: 43, trait: "گشودگی به تجربه", reverse: false, text: "از تجربه کردن روش‌های جدید استقبال می‌کنم."},
+        {id: 44, trait: "گشودگی به تجربه", reverse: false, text: "هنر و خلاقیت برایم جذاب است."},
+        {id: 45, trait: "گشودگی به تجربه", reverse: false, text: "اغلب درباره موضوعات مختلف کنجکاو هستم."},
+        {id: 46, trait: "گشودگی به تجربه", reverse: false, text: "می‌توانم مسائل را از دیدگاه‌های مختلف بررسی کنم."},
+        {id: 47, trait: "گشودگی به تجربه", reverse: false, text: "از تغییر و تجربه‌های تازه معمولاً استقبال می‌کنم."},
+        {id: 48, trait: "گشودگی به تجربه", reverse: false, text: "تفکر خلاق در زندگی من جایگاه مهمی دارد."},
+        {id: 49, trait: "گشودگی به تجربه", reverse: true, text: "ترجیح می‌دهم همیشه فقط از روش‌های آشنا استفاده کنم."},
+        {id: 50, trait: "گشودگی به تجربه", reverse: true, text: "موضوعات جدید معمولاً برایم جذابیت چندانی ندارند."}
+    ];
+
+    const ANXIETY_QUESTIONS_FA = [
+        {id: 1, domain: "نگرانی", text: "چقدر احساس می‌کنید بیش از حد درباره مسائل مختلف نگران هستید؟"},
+        {id: 2, domain: "نگرانی", text: "چقدر کنترل کردن نگرانی‌ها برایتان دشوار است؟"},
+        {id: 3, domain: "نگرانی", text: "چقدر درباره اتفاقاتی که هنوز رخ نداده‌اند فکر می‌کنید؟"},
+        {id: 4, domain: "نگرانی", text: "چقدر ذهن شما درگیر احتمال رخ دادن اتفاقات بد می‌شود؟"},
+        {id: 5, domain: "نگرانی", text: "چقدر برای مسائل کوچک بیش از اندازه فکر می‌کنید؟"},
+        {id: 6, domain: "تنش", text: "چقدر احساس تنش یا فشار روانی دارید؟"},
+        {id: 7, domain: "تنش", text: "چقدر احساس می‌کنید نمی‌توانید به‌طور کامل آرام شوید؟"},
+        {id: 8, domain: "تنش", text: "چقدر بدن شما در زمان نگرانی دچار تنش می‌شود؟"},
+        {id: 9, domain: "تنش", text: "چقدر احساس بی‌قراری ذهنی دارید؟"},
+        {id: 10, domain: "تنش", text: "چقدر احساس می‌کنید تحت فشار روانی هستید؟"},
+        {id: 11, domain: "بی‌قراری", text: "چقدر برایتان دشوار است مدت زیادی آرام و بی‌حرکت بمانید؟"},
+        {id: 12, domain: "بی‌قراری", text: "چقدر احساس بی‌قراری می‌کنید؟"},
+        {id: 13, domain: "بی‌قراری", text: "چقدر هنگام استرس نیاز دارید دائماً کاری انجام دهید؟"},
+        {id: 14, domain: "بی‌قراری", text: "چقدر احساس ناآرامی دارید؟"},
+        {id: 15, domain: "بی‌قراری", text: "چقدر برای استراحت ذهنی مشکل دارید؟"},
+        {id: 16, domain: "تمرکز", text: "چقدر اضطراب روی تمرکز شما تأثیر می‌گذارد؟"},
+        {id: 17, domain: "تمرکز", text: "چقدر هنگام نگرانی نمی‌توانید روی یک کار تمرکز کنید؟"},
+        {id: 18, domain: "تمرکز", text: "چقدر افکار مزاحم باعث حواس‌پرتی شما می‌شوند؟"},
+        {id: 19, domain: "تمرکز", text: "چقدر هنگام انجام کارهای مهم ذهنتان سراغ نگرانی‌های دیگر می‌رود؟"},
+        {id: 20, domain: "تمرکز", text: "چقدر حفظ تمرکز در روزهای پراسترس برایتان دشوار است؟"},
+        {id: 21, domain: "جسمانی", text: "چقدر هنگام اضطراب ضربان قلب خود را بیشتر احساس می‌کنید؟"},
+        {id: 22, domain: "جسمانی", text: "چقدر در شرایط استرس‌زا دچار تعریق می‌شوید؟"},
+        {id: 23, domain: "جسمانی", text: "چقدر در زمان نگرانی احساس گرفتگی عضلات دارید؟"},
+        {id: 24, domain: "جسمانی", text: "چقدر در شرایط اضطرابی تنفس شما تغییر می‌کند؟"},
+        {id: 25, domain: "جسمانی", text: "چقدر در زمان استرس احساس ناراحتی جسمانی می‌کنید؟"},
+        {id: 26, domain: "خواب", text: "چقدر نگرانی باعث دشواری در به خواب رفتن شما می‌شود؟"},
+        {id: 27, domain: "خواب", text: "چقدر هنگام خواب ذهن شما درگیر افکار مختلف است؟"},
+        {id: 28, domain: "خواب", text: "چقدر به دلیل نگرانی خواب شما سبک یا ناآرام می‌شود؟"},
+        {id: 29, domain: "خواب", text: "چقدر بعد از بیدار شدن همچنان احساس خستگی می‌کنید؟"},
+        {id: 30, domain: "خواب", text: "چقدر نگرانی‌های روزانه کیفیت خواب شما را کاهش می‌دهند؟"},
+        {id: 31, domain: "ترس", text: "چقدر بدون دلیل مشخص احساس ترس یا نگرانی می‌کنید؟"},
+        {id: 32, domain: "ترس", text: "چقدر منتظر وقوع یک اتفاق ناخوشایند هستید؟"},
+        {id: 33, domain: "ترس", text: "چقدر در موقعیت‌های نامطمئن احساس اضطراب می‌کنید؟"},
+        {id: 34, domain: "ترس", text: "چقدر ترس از اشتباه کردن شما را محدود می‌کند؟"},
+        {id: 35, domain: "ترس", text: "چقدر نگرانی از آینده باعث کاهش آرامش شما می‌شود؟"},
+        {id: 36, domain: "تحریک‌پذیری", text: "چقدر هنگام فشار روانی زود عصبانی می‌شوید؟"},
+        {id: 37, domain: "تحریک‌پذیری", text: "چقدر مسائل کوچک در زمان استرس شما را ناراحت می‌کنند؟"},
+        {id: 38, domain: "تحریک‌پذیری", text: "چقدر تحمل شما در زمان نگرانی کاهش پیدا می‌کند؟"},
+        {id: 39, domain: "تحریک‌پذیری", text: "چقدر احساس می‌کنید در دوره‌های پراسترس زودتر از معمول واکنش نشان می‌دهید؟"},
+        {id: 40, domain: "تحریک‌پذیری", text: "چقدر اضطراب روی روابط شما تأثیر می‌گذارد؟"},
+        {id: 41, domain: "عمومی", text: "چقدر احساس می‌کنید نگرانی‌های شما بیش از حد معمول شده‌اند؟"},
+        {id: 42, domain: "عمومی", text: "چقدر اضطراب فعالیت‌های روزمره شما را تحت تأثیر قرار می‌دهد؟"},
+        {id: 43, domain: "عمومی", text: "چقدر به دلیل نگرانی از بعضی موقعیت‌ها اجتناب می‌کنید؟"},
+        {id: 44, domain: "عمومی", text: "چقدر احساس می‌کنید نگرانی‌ها انرژی ذهنی شما را مصرف می‌کنند؟"},
+        {id: 45, domain: "عمومی", text: "چقدر آرام کردن خودتان هنگام اضطراب دشوار است؟"},
+        {id: 46, domain: "عمومی", text: "چقدر اضطراب روی کیفیت زندگی شما اثر گذاشته است؟"},
+        {id: 47, domain: "عمومی", text: "چقدر هنگام تصمیم‌گیری دچار نگرانی و تردید می‌شوید؟"},
+        {id: 48, domain: "عمومی", text: "چقدر فشارهای روزمره برای شما از نظر ذهنی سنگین هستند؟"},
+        {id: 49, domain: "عمومی", text: "چقدر احساس می‌کنید ذهن شما به‌سختی از نگرانی جدا می‌شود؟"},
+        {id: 50, domain: "عمومی", text: "چقدر در هفته‌های اخیر احساس اضطراب یا نگرانی داشته‌اید؟"}
+    ];
+
+    // نسخه انگلیسی سوالات (برای سادگی، فقط ترجمه ماشینی ساده شده - می‌توانید دقیق‌تر کنید)
+    const BIG_FIVE_QUESTIONS_EN = BIG_FIVE_QUESTIONS_FA.map(q => ({
+        ...q,
+        trait: { "برون‌گرایی": "Extraversion", "توافق‌پذیری": "Agreeableness", "وظیفه‌شناسی": "Conscientiousness", "ثبات هیجانی": "Emotional Stability", "گشودگی به تجربه": "Openness to Experience" }[q.trait],
+        text: "Question " + q.id + ": " + q.text // برای ترجمه دقیق باید متن‌ها را جایگزین کنید
+    }));
+
+    const ANXIETY_QUESTIONS_EN = ANXIETY_QUESTIONS_FA.map(q => ({
+        ...q,
+        domain: { "نگرانی": "Worry", "تنش": "Tension", "بی‌قراری": "Restlessness", "تمرکز": "Concentration", "جسمانی": "Physical", "خواب": "Sleep", "ترس": "Fear", "تحریک‌پذیری": "Irritability", "عمومی": "General" }[q.domain],
+        text: "Question " + q.id + ": " + q.text // برای ترجمه دقیق باید متن‌ها را جایگزین کنید
+    }));
+
+
+    // ==========================================
+    // دیتابیس و ابزارها
+    // ==========================================
+    const DB = {
+        getUsers: () => JSON.parse(localStorage.getItem('psych_users') || '[]'),
+        saveUsers: (users) => localStorage.setItem('psych_users', JSON.stringify(users)),
+        getResults: () => JSON.parse(localStorage.getItem('psych_results') || '[]'),
+        saveResults: (results) => localStorage.setItem('psych_results', JSON.stringify(results)),
+        getCurrentUser: () => JSON.parse(localStorage.getItem('psych_current_user') || 'null'),
+        setCurrentUser: (user) => localStorage.setItem('psych_current_user', JSON.stringify(user)),
+        clearCurrentUser: () => localStorage.removeItem('psych_current_user'),
+        
+        getLang: () => localStorage.getItem('psych_lang') || 'fa',
+        setLang: (lang) => localStorage.setItem('psych_lang', lang),
+        getTheme: () => localStorage.getItem('psych_theme') || 'dark',
+        setTheme: (theme) => localStorage.setItem('psych_theme', theme),
+
+        addUser: function(firstName, lastName, phone) {
+            const users = this.getUsers();
+            const existing = users.find(u => u.phone === phone);
+            if (existing) {
+                existing.firstName = firstName;
+                existing.lastName = lastName;
+                this.saveUsers(users);
+                return existing;
+            }
+            const newUser = { id: Date.now().toString(), firstName, lastName, phone, createdAt: new Date().toISOString() };
+            users.push(newUser);
+            this.saveUsers(users);
+            return newUser;
+        },
+        addResult: function(userId, type, score, resultJson) {
+            const results = this.getResults();
+            results.push({ id: Date.now().toString(), userId, testType: type, score, resultJson, createdAt: new Date().toISOString() });
+            this.saveResults(results);
+        },
+        getUserResults: function(userId) {
+            return this.getResults().filter(r => r.userId === userId).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+        },
+        deleteUserHistory: function(userId) {
+            const results = this.getResults().filter(r => r.userId !== userId);
+            this.saveResults(results);
+        }
+    };
+
+    // ==========================================
+    // اپلیکیشن اصلی
+    // ==========================================
+    const App = {
+        state: {
+            user: null,
+            currentTest: null,
+            questions: [],
+            currentQuestionIndex: 0,
+            answers: {},
+            lang: DB.getLang(),
+            theme: DB.getTheme()
+        },
+
+        t: function(key) {
+            const langData = TRANSLATIONS[this.state.lang];
+            const keys = key.split('.');
+            let val = langData;
+            for (let k of keys) { if (val) val = val[k]; }
+            return val || key;
+        },
+
+        getQuestions: function(type) {
+            if (type === 'personality') {
+                return this.state.lang === 'fa' ? BIG_FIVE_QUESTIONS_FA : BIG_FIVE_QUESTIONS_EN;
+            } else {
+                return this.state.lang === 'fa' ? ANXIETY_QUESTIONS_FA : ANXIETY_QUESTIONS_EN;
+            }
+        },
+
+        render: function() {
+            const container = document.getElementById('app');
+            container.innerHTML = '';
+
+            // اعمال تم
+            if (this.state.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+
+            // تنظیم جهت صفحه
+            document.documentElement.dir = this.state.lang === 'fa' ? 'rtl' : 'ltr';
+            document.documentElement.lang = this.state.lang;
+
+            if (!this.state.user) {
+                this.renderLogin(container);
+            } else if (this.state.currentTest) {
+                this.renderQuestion(container);
+            } else {
+                this.renderHome(container);
+            }
+        },
+
+        renderLogin: function(container) {
+            container.innerHTML = `
+                <div class="card" style="max-width: 400px; margin: auto; margin-top: 5vh;">
+                    <div class="text-center" style="margin-bottom: 15px;">
+                        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 5px;">◈</div>
+                        <h1 style="font-size: 1.5rem;">${this.t('loginTitle')}</h1>
+                        <p style="font-size: 0.8rem;">${this.t('loginSubtitle')}</p>
+                    </div>
+                    <div class="form-group">
+                        <label>${this.t('firstName')}</label>
+                        <input type="text" id="login-fname" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>${this.t('lastName')}</label>
+                        <input type="text" id="login-lname" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>${this.t('phone')}</label>
+                        <input type="tel" id="login-phone" class="form-control">
+                    </div>
+                    <button class="btn btn-gold" id="btn-login">${this.t('loginBtn')}</button>
+                    <p class="text-center" style="font-size: 0.7rem; margin-top: 10px;">${this.t('loginNote')}</p>
+                </div>
+            `;
+
+            document.getElementById('btn-login').addEventListener('click', () => {
+                const fn = document.getElementById('login-fname').value.trim();
+                const ln = document.getElementById('login-lname').value.trim();
+                const ph = document.getElementById('login-phone').value.trim();
+                const phDigits = ph.replace(/\D/g, '');
+
+                if (fn.length < 2) return alert(this.t('alertLoginFname'));
+                if (ln.length < 2) return alert(this.t('alertLoginLname'));
+                if (phDigits.length < 8) return alert(this.t('alertLoginPhone'));
+
+                const user = DB.addUser(fn, ln, phDigits);
+                DB.setCurrentUser(user);
+                this.state.user = user;
+                this.render();
+            });
+        },
+
+        renderHome: function(container) {
+            const user = this.state.user;
+            container.innerHTML = `
+                <div class="header">
+                    <div>
+                        <h2>${this.t('welcome')} ${user.firstName}</h2>
+                        <div class="subtitle">${this.t('welcomeSub')}</div>
+                    </div>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="test-card" id="test-personality">
+                        <div class="number">01</div>
+                        <h3>${this.t('test1Title')}</h3>
+                        <p>${this.t('test1Desc')}</p>
+                    </div>
+                    <div class="test-card" id="test-anxiety">
+                        <div class="number">02</div>
+                        <h3>${this.t('test2Title')}</h3>
+                        <p>${this.t('test2Desc')}</p>
+                    </div>
+                </div>
+
+                <div class="main-menu-grid">
+                    <button class="btn btn-gold" id="btn-consult">${this.t('menuConsult')}</button>
+                    <button class="btn btn-ghost" id="btn-contact">${this.t('menuContact')}</button>
+                    <button class="btn btn-ghost" id="btn-history">${this.t('menuHistory')}</button>
+                    <button class="btn btn-ghost" id="btn-settings">${this.t('menuSettings')}</button>
+                    <button class="btn btn-ghost" id="btn-about" style="grid-column: span 2;">${this.t('menuAbout')}</button>
+                </div>
+
+                <p class="text-center" style="font-size: 0.7rem; margin-top: 15px; color: var(--warning);">
+                    ${this.t('warningText')}
+                </p>
+            `;
+
+            document.getElementById('test-personality').addEventListener('click', () => this.startTest('personality'));
+            document.getElementById('test-anxiety').addEventListener('click', () => this.startTest('anxiety'));
+            document.getElementById('btn-consult').addEventListener('click', () => this.showModal('consultation'));
+            document.getElementById('btn-about').addEventListener('click', () => this.showModal('about'));
+            document.getElementById('btn-contact').addEventListener('click', () => this.showModal('contact'));
+            document.getElementById('btn-history').addEventListener('click', () => this.showHistory());
+            document.getElementById('btn-settings').addEventListener('click', () => this.showSettings());
+        },
+
+        startTest: function(type) {
+            this.state.currentTest = type;
+            this.state.questions = this.getQuestions(type);
+            this.state.currentQuestionIndex = 0;
+            this.state.answers = {};
+            this.render();
+        },
+
+        renderQuestion: function(container) {
+            const q = this.state.questions[this.state.currentQuestionIndex];
+            const total = this.state.questions.length;
+            const progress = ((this.state.currentQuestionIndex + 1) / total) * 100;
+            const testName = this.state.currentTest === 'personality' ? this.t('testName1') : this.t('testName2');
+            const category = q.trait || q.domain;
+
+            let optionsHtml = '';
+            const options = this.state.currentTest === 'personality' 
+                ? [{v:1, t:'کاملاً مخالفم', en:'Strongly Disagree'}, {v:2, t:'مخالفم', en:'Disagree'}, {v:3, t:'نظری ندارم', en:'Neutral'}, {v:4, t:'موافقم', en:'Agree'}, {v:5, t:'کاملاً موافقم', en:'Strongly Agree'}]
+                : [{v:0, t:'هرگز', en:'Never'}, {v:1, t:'به‌ندرت', en:'Rarely'}, {v:2, t:'گاهی', en:'Sometimes'}, {v:3, t:'اغلب', en:'Often'}, {v:4, t:'تقریباً همیشه', en:'Almost Always'}];
+
+            const savedAnswer = this.state.answers[q.id] !== undefined ? this.state.answers[q.id] : -1;
+
+            options.forEach(opt => {
+                const checked = savedAnswer === opt.v ? 'checked' : '';
+                const label = this.state.lang === 'fa' ? opt.t : opt.en;
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q_answer" value="${opt.v}" ${checked}>
+                        <span>${label}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="header">
+                    <div>
+                        <h2>${testName}</h2>
+                        <div class="subtitle">${this.t('question')} ${this.state.currentQuestionIndex + 1} ${this.t('of')} ${total}</div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: ${progress}%;"></div>
+                </div>
+
+                <div class="card" style="margin-top: 10px;">
+                    <div style="color: var(--gold); font-weight: bold; margin-bottom: 10px; font-size: 0.8rem;">${category}</div>
+                    <h3 style="font-size: 1rem; line-height: 1.5; margin-bottom: 15px;">${q.text}</h3>
+                    <div id="options-container">
+                        ${optionsHtml}
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: 15px;">
+                    <button class="btn btn-ghost" style="flex: 1;" id="btn-prev">${this.t('prevBtn')}</button>
+                    <button class="btn btn-gold" style="flex: 2;" id="btn-next">${this.state.currentQuestionIndex === total - 1 ? this.t('submitBtn') : this.t('nextBtn')}</button>
+                </div>
+                <button class="btn btn-ghost" style="margin-top: 8px;" id="btn-exit-test">${this.t('exitTest')}</button>
+            `;
+
+            document.getElementById('btn-prev').addEventListener('click', () => {
+                this.saveCurrentAnswer();
+                if (this.state.currentQuestionIndex > 0) {
+                    this.state.currentQuestionIndex--;
+                    this.render();
+                } else {
+                    alert(this.t('alertFirstQuestion'));
+                }
+            });
+
+            document.getElementById('btn-next').addEventListener('click', () => {
+                if (this.saveCurrentAnswer()) {
+                    if (this.state.currentQuestionIndex >= total - 1) {
+                        this.completeTest();
+                    } else {
+                        this.state.currentQuestionIndex++;
+                        this.render();
+                    }
+                }
+            });
+
+            document.getElementById('btn-exit-test').addEventListener('click', () => {
+                if(confirm(this.t('alertExitTest'))) {
+                    this.state.currentTest = null;
+                    this.render();
+                }
+            });
+        },
+
+        saveCurrentAnswer: function() {
+            const selected = document.querySelector('input[name="q_answer"]:checked');
+            if (!selected) {
+                alert(this.t('alertSelectOption'));
+                return false;
+            }
+            const q = this.state.questions[this.state.currentQuestionIndex];
+            this.state.answers[q.id] = parseInt(selected.value);
+            return true;
+        },
+
+        calculateBigFive: function() {
+            const traits = {};
+            this.state.questions.forEach(q => {
+                if (!traits[q.trait]) traits[q.trait] = [];
+                const raw = this.state.answers[q.id] || 3;
+                const score = q.reverse ? (6 - raw) : raw;
+                traits[q.trait].push(score);
+            });
+            const result = {};
+            for (const [trait, values] of Object.entries(traits)) {
+                const max = values.length * 5;
+                const min = values.length * 1;
+                const sum = values.reduce((a,b) => a+b, 0);
+                const pct = ((sum - min) / (max - min)) * 100;
+                result[trait] = Math.round(pct * 10) / 10;
+            }
+            return result;
+        },
+
+        calculateAnxiety: function() {
+            const total = Object.values(this.state.answers).reduce((a,b) => a+b, 0);
+            const max = this.state.questions.length * 4;
+            const pct = max > 0 ? (total / max) * 100 : 0;
+            return { total, maximum: max, percentage: Math.round(pct * 10) / 10 };
+        },
+
+        personalityLevel: function(score) {
+            if (score < 35) return "low";
+            if (score < 65) return "medium";
+            return "high";
+        },
+
+        anxietyLevel: function(pct) {
+            if (pct <= 20) return { textKey: 0, color: "var(--success)" };
+            if (pct <= 40) return { textKey: 1, color: "var(--success)" };
+            if (pct <= 60) return { textKey: 2, color: "var(--warning)" };
+            if (pct <= 80) return { textKey: 3, color: "var(--danger)" };
+            return { textKey: 4, color: "var(--danger)" };
+        },
+
+        completeTest: function() {
+            let result, score, type;
+            if (this.state.currentTest === 'personality') {
+                const scores = this.calculateBigFive();
+                result = { scores, type: 'Big Five' };
+                score = Object.values(scores).reduce((a,b) => a+b, 0) / Object.keys(scores).length;
+                type = 'personality';
+            } else {
+                const anx = this.calculateAnxiety();
+                result = { anxiety: anx, type: 'Anxiety Screening' };
+                score = anx.percentage;
+                type = 'anxiety';
+            }
+            DB.addResult(this.state.user.id, type, score, result);
+            this.showResult(type, result);
+        },
+
+        showResult: function(type, result) {
+            const container = document.getElementById('app');
+            let contentHtml = '';
+
+            if (type === 'personality') {
+                const scores = result.scores;
+                contentHtml = `
+                    <div class="header">
+                        <div>
+                            <h2>${this.t('resultTitle')}</h2>
+                            <div class="subtitle">${this.t('resultSub')}</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="text-align: right; margin-bottom: 15px;">${this.t('personalityProfile')}</h3>
+                        <div style="margin-bottom: 15px;">
+                            ${Object.entries(scores).map(([trait, score]) => `
+                                <div class="result-bar-container">
+                                    <div class="result-bar-label">${trait}</div>
+                                    <div class="result-bar-bg">
+                                        <div class="result-bar-fill" style="width: ${score}%;"></div>
+                                    </div>
+                                    <div class="result-bar-value">${Math.round(score)}%</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <h3 style="text-align: right; margin-bottom: 10px;">${this.t('personalAnalysis')}</h3>
+                        <div style="background: var(--surface2); padding: 15px; border-radius: 8px; line-height: 1.8; font-size: 0.85rem; text-align: justify;">
+                            ${this.getPersonalitySummary(scores).replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-home-result">${this.t('backHome')}</button>
+                        <button class="btn btn-ghost" style="flex: 1;" id="btn-history-result">${this.t('viewHistory')}</button>
+                    </div>
+                `;
+            } else {
+                const anx = result.anxiety;
+                const level = this.anxietyLevel(anx.percentage);
+                const levelText = TRANSLATIONS[this.state.lang].anxietyLevels[level.textKey];
+                contentHtml = `
+                    <div class="header">
+                        <div>
+                            <h2>${this.t('resultTitle')}</h2>
+                            <div class="subtitle">${this.t('resultSub')}</div>
+                        </div>
+                    </div>
+                    <div class="card text-center" style="margin-bottom: 15px;">
+                        <h3 style="color: var(--gold); margin-bottom: 5px;">${this.t('overallIndex')}</h3>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--gold); margin: 10px 0;">${Math.round(anx.percentage)}%</div>
+                        <div style="font-size: 1.1rem; font-weight: bold; color: ${level.color}; margin-bottom: 5px;">${this.t('currentLevel')}: ${levelText}</div>
+                        <div style="color: var(--muted); font-size: 0.8rem;">${this.t('rawScore')}: ${anx.total} / ${anx.maximum}</div>
+                        <div class="progress-container" style="margin-top: 15px;">
+                            <div class="progress-bar" style="width: ${anx.percentage}%; background-color: ${level.color};"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="text-align: right; margin-bottom: 10px;">${this.t('personalAnalysis')}</h3>
+                        <div style="background: var(--surface2); padding: 15px; border-radius: 8px; line-height: 1.8; font-size: 0.85rem; text-align: justify;">
+                            ${this.getAnxietySummary(anx.percentage).replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-home-result">${this.t('backHome')}</button>
+                        <button class="btn btn-ghost" style="flex: 1;" id="btn-history-result">${this.t('viewHistory')}</button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = contentHtml;
+
+            document.getElementById('btn-home-result').addEventListener('click', () => {
+                this.state.currentTest = null;
+                this.render();
+            });
+            document.getElementById('btn-history-result').addEventListener('click', () => {
+                this.state.currentTest = null;
+                this.showHistory();
+            });
+        },
+
+        // ==========================================
+        // خلاصه‌ها (Summary) - ساده شده برای هر دو زبان
+        // ==========================================
+        getPersonalitySummary: function(scores) {
+            const isFa = this.state.lang === 'fa';
+            const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+            const top = sorted[0];
+            const low = sorted[sorted.length - 1];
+            let parts = [];
+            
+            if (isFa) {
+                parts.push(`بر اساس پاسخ‌های شما، برجسته‌ترین بُعد شخصیتی شما «${top[0]}» با امتیاز ${Math.round(top[1])}٪ و کم‌ترین امتیاز مربوط به «${low[0]}» با ${Math.round(low[1])}٪ است.`);
+                parts.push(`این تحلیل صرفاً توصیفی است، نه تشخیصی.`);
+            } else {
+                parts.push(`Based on your answers, your most prominent personality trait is "${top[0]}" with a score of ${Math.round(top[1])}%, and the lowest is "${low[0]}" with ${Math.round(low[1])}%.`);
+                parts.push(`This analysis is descriptive only, not diagnostic.`);
+            }
+            return parts.join('\n\n');
+        },
+
+        getAnxietySummary: function(pct) {
+            const isFa = this.state.lang === 'fa';
+            const level = this.anxietyLevel(pct);
+            const levelText = TRANSLATIONS[this.state.lang].anxietyLevels[level.textKey];
+            
+            let parts = [];
+            if (isFa) {
+                parts.push(`بر اساس پاسخ‌های شما، سطح کلی نشانه‌های اضطراب در محدوده «${levelText}» با امتیاز ${Math.round(pct)}٪ ارزیابی می‌شود.`);
+                if (pct <= 20) parts.push("نشانه‌های اضطراب در سطح پایین قرار دارد.");
+                else if (pct <= 40) parts.push("تعداد محدودی از نشانه‌های اضطراب مشاهده می‌شود.");
+                else if (pct <= 60) parts.push("سطح متوسطی از نشانه‌های اضطراب دیده می‌شود. توجه به خواب و تغذیه توصیه می‌شود.");
+                else if (pct <= 80) parts.push("سطح نشانه‌ها نسبتاً بالا است. توصیه می‌شود با روان‌شناس مشورت کنید.");
+                else parts.push("سطح نشانه‌ها بسیار بالا است. لطفاً در اسرع وقت با متخصص سلامت روان مشورت کنید.");
+                parts.push("توجه: این ارزیابی یک غربالگری اولیه است و جایگزین تشخیص تخصصی نیست.");
+            } else {
+                parts.push(`Based on your answers, the overall level of anxiety symptoms is in the "${levelText}" range with a score of ${Math.round(pct)}%.`);
+                if (pct <= 20) parts.push("Anxiety symptoms are at a low level.");
+                else if (pct <= 40) parts.push("A limited number of anxiety symptoms are observed.");
+                else if (pct <= 60) parts.push("A moderate level of anxiety symptoms is seen. Paying attention to sleep and nutrition is recommended.");
+                else if (pct <= 80) parts.push("The level of symptoms is relatively high. Consulting a psychologist is recommended.");
+                else parts.push("The level of symptoms is very high. Please consult a mental health professional as soon as possible.");
+                parts.push("Note: This assessment is a primary screening and is not a substitute for professional diagnosis.");
+            }
+            return parts.join('\n\n');
+        },
+
+        // ==========================================
+        // مودال‌ها
+        // ==========================================
+        showModal: function(type) {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            let title, content;
+            
+            if (type === 'consultation') {
+                title = this.t('consultationTitle');
+                content = this.t('consultationText');
+            } else if (type === 'about') {
+                title = this.t('aboutTitle');
+                content = this.t('aboutText');
+            } else if (type === 'contact') {
+                title = this.t('contactTitle');
+                content = this.t('contactText');
+            }
+
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <div class="text-center" style="font-size: 2rem; color: var(--gold); margin-bottom: 10px;">◈</div>
+                    <h3 class="text-center" style="margin-bottom: 15px;">${title}</h3>
+                    <div style="font-size: 0.85rem; line-height: 1.8; margin-bottom: 15px;">
+                        ${content}
+                    </div>
+                    <button class="btn btn-gold" id="btn-close-modal">${this.t('close')}</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.getElementById('btn-close-modal').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        },
+
+        showHistory: function() {
+            const results = DB.getUserResults(this.state.user.id);
+            let rows = '';
+            if (results.length === 0) {
+                rows = `<p class="text-center" style="color: var(--muted); font-size: 0.85rem;">${this.t('noHistory')}</p>`;
+            } else {
+                results.forEach(r => {
+                    const date = new Date(r.createdAt).toLocaleDateString(this.state.lang === 'fa' ? 'fa-IR' : 'en-US');
+                    let name, scoreText;
+                    if (r.testType === 'personality') {
+                        name = this.state.lang === 'fa' ? 'خودشناسی / Big Five' : 'Personality / Big Five';
+                        try {
+                            const data = JSON.parse(r.resultJson);
+                            const avg = Object.values(data.scores).reduce((a,b)=>a+b,0) / 5;
+                            scoreText = `${this.state.lang === 'fa' ? 'میانگین' : 'Avg'}: ${Math.round(avg)}%`;
+                        } catch(e) { scoreText = `${Math.round(r.score)}%`; }
+                    } else {
+                        name = this.state.lang === 'fa' ? 'غربالگری اضطراب' : 'Anxiety Screening';
+                        scoreText = `${Math.round(r.score)}%`;
+                    }
+                    rows += `
+                        <div style="background: var(--surface2); padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
+                            <div style="color: var(--muted);">${date}</div>
+                            <div style="font-weight: bold;">${name}</div>
+                            <div style="color: var(--gold); font-weight: bold;">${scoreText}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <h3 class="text-center" style="margin-bottom: 15px;">${this.t('historyTitle')}</h3>
+                    <div style="max-height: 50vh; overflow-y: auto; margin-bottom: 15px;">
+                        ${rows}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-close-history">${this.t('close')}</button>
+                        <button class="btn btn-danger" style="flex: 1;" id="btn-delete-history">${this.t('deleteHistory')}</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.getElementById('btn-close-history').addEventListener('click', () => overlay.remove());
+            document.getElementById('btn-delete-history').addEventListener('click', () => {
+                if(confirm(this.t('alertDeleteHistory'))) {
+                    DB.deleteUserHistory(this.state.user.id);
+                    overlay.remove();
+                    this.showHistory();
+                }
+            });
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        },
+
+        showSettings: function() {
+            const currentTheme = this.state.theme;
+            const currentLang = this.state.lang;
+            const user = this.state.user;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <h3 class="text-center" style="margin-bottom: 15px;">${this.t('settingsTitle')}</h3>
+                    
+                    <div style="background: var(--surface2); padding: 15px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem;">
+                        <div style="margin-bottom: 8px;"><strong>${this.t('firstName')}:</strong> ${user.firstName}</div>
+                        <div style="margin-bottom: 8px;"><strong>${this.t('lastName')}:</strong> ${user.lastName}</div>
+                        <div><strong>${this.t('phone')}:</strong> ${user.phone}</div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem;">${this.t('themeLabel')}</label>
+                        <div style="display: flex; gap: 10px;">
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="theme_radio" value="dark" ${currentTheme === 'dark' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('themeDark')}
+                            </label>
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="theme_radio" value="light" ${currentTheme === 'light' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('themeLight')}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem;">${this.t('langLabel')}</label>
+                        <div style="display: flex; gap: 10px;">
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="lang_radio" value="fa" ${currentLang === 'fa' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('langFa')}
+                            </label>
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="lang_radio" value="en" ${currentLang === 'en' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('langEn')}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="confirm-area" style="display: none; background: var(--surface3); padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                        <p style="color: var(--text); font-size: 0.8rem; margin-bottom: 10px;">${this.t('confirmBtn')}?</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-gold" style="flex:1; padding: 6px; font-size: 0.8rem;" id="btn-confirm-yes">${this.t('confirmBtn')}</button>
+                            <button class="btn btn-ghost" style="flex:1; padding: 6px; font-size: 0.8rem;" id="btn-confirm-no">${this.t('cancelBtn')}</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" style="flex: 1; padding: 8px; font-size: 0.85rem;" id="btn-save-settings">${this.t('saveSettings')}</button>
+                        <button class="btn btn-danger" style="flex: 1; padding: 8px; font-size: 0.85rem;" id="btn-logout-settings">${this.t('logoutBtn')}</button>
+                    </div>
+                    <button class="btn btn-ghost" style="margin-top: 10px; padding: 6px; font-size: 0.8rem;" id="btn-close-settings">${this.t('close')}</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            const confirmArea = document.getElementById('confirm-area');
+            let pendingAction = null;
+
+            const showConfirm = (actionCallback) => {
+                confirmArea.style.display = 'block';
+                pendingAction = actionCallback;
+            };
+
+            document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+                if (pendingAction) pendingAction();
+                confirmArea.style.display = 'none';
+                pendingAction = null;
+            });
+
+            document.getElementById('btn-confirm-no').addEventListener('click', () => {
+                confirmArea.style.display = 'none';
+                pendingAction = null;
+            });
+
+            document.getElementById('btn-save-settings').addEventListener('click', () => {
+                const selectedTheme = document.querySelector('input[name="theme_radio"]:checked').value;
+                const selectedLang = document.querySelector('input[name="lang_radio"]:checked').value;
+
+                if (selectedTheme !== currentTheme || selectedLang !== currentLang) {
+                    showConfirm(() => {
+                        DB.setTheme(selectedTheme);
+                        DB.setLang(selectedLang);
+                        this.state.theme = selectedTheme;
+                        this.state.lang = selectedLang;
+                        overlay.remove();
+                        this.render();
+                    });
+                } else {
+                    alert(this.state.lang === 'fa' ? 'تغییری ایجاد نشده است.' : 'No changes have been made.');
+                }
+            });
+
+            document.getElementById('btn-logout-settings').addEventListener('click', () => {
+                showConfirm(() => {
+                    DB.clearCurrentUser();
+                    this.state.user = null;
+                    this.state.currentTest = null;
+                    overlay.remove();
+                    this.render();
+                });
+            });
+
+            document.getElementById('btn-close-settings').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        }
+    };
+
+    // ==========================================
+    // راه‌اندازی اولیه
+    // ==========================================
+    window.onload = function() {
+        const savedUser = DB.getCurrentUser();
+        if (savedUser) {
+            App.state.user = savedUser;
+        }
+        // اعمال تم ذخیره شده
+        if (DB.getTheme() === 'light') document.body.classList.add('light-theme');
+        
+        App.render();
+    };
+</script>
+</body>
+</html>
